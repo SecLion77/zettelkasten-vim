@@ -98,6 +98,8 @@ Het startscherm dat elke sessie richting geeft:
   - **Uitgebreid hulpscherm** (`?`) — overzicht van alle sneltoetsen: navigatie, bewerken, text objects, visual, folds, marks/macro's, links (`[[`), bron-markering (`\b`/`\k`/`\e`), AI-tekstverbetering en muisacties
   - **AI-tekstverbetering** (Cmd/Ctrl+I, of `\a` na een selectie) — selecteer tekst (of laat leeg voor de huidige alinea) en kies Verbeteren / Korter / Uitgebreider / Andere toon / een eigen instructie. Het voorstel wordt altijd eerst getoond — nooit automatisch toegepast
   - **→ Dagnotitie** (`\d`) — de tegenhanger van Fragment→Zettelkasten: stuurt selectie (of de huidige alinea) als taak naar de dagnotitie van vandaag, met een terugverwijzing naar de bronnotitie
+  - **Automatisch bewaren** — een notitie wordt 2 seconden nadat je stopt met typen op de achtergrond opgeslagen, ook in split-scherm (van tabblad wisselen kost dus geen werk). Een notitie zonder titel wacht stilzwijgend tot je er een geeft, zonder foutmelding
+  - **Opslaan zonder je bewerkmodus te verlaten** — `Ctrl+S` slaat op vanuit INSERT-mode. Gebruik je `Esc` → `:w` als allereerste handeling, dan keer je na het opslaan automatisch terug naar INSERT (`:wq` sluit zoals gebruikelijk; deed je tussendoor iets anders in NORMAL, dan blijf je daar)
 - **Markdown-editor** — rijke teksteditor met syntaxmarkering
 - **Live preview** — split-view editor + gerenderde preview
 - **Outline-editor** — hiërarchische bullets voor notulen en plannen; standaard actief op touch-apparaten, met een altijd-zichtbare toggle naar VIM-mode
@@ -122,6 +124,19 @@ Het startscherm dat elke sessie richting geeft:
 
 ---
 
+### 📖 Lezen — PDF + structuur
+
+Eén tab die het lezen van een PDF en het opbouwen van structuur samenbrengt (geïnspireerd op MarginNote): links een canvas, rechts de PDF. Het bouwt op bestaande onderdelen (split-scherm, Canvas-borden, `card_source`); de losse Canvas-, Mindmap- en PDF-tabs werken ongewijzigd.
+
+- **Eén klik** — activeert split-scherm met links het Canvas en rechts de PDF. Werkt vanaf 900 px breed (daaronder valt de tab terug op de gewone PDF-weergave). Kies rechts een PDF; de knoppen links worden dan actief
+- **Highlight → kaart → canvas** — maak rechts met **+ kaart** bewust een kaart van een highlight; die verschijnt direct op het canvas. **↓ Kaarten ophalen** haalt ook eerder gepromoveerde kaarten van de geopende PDF op, inclusief highlights die je vóór deze functie al tot notitie had gemaakt (via de bronregel). Herhaald klikken is veilig: wat er al staat wordt overgeslagen, en de knop meldt wat er gebeurde
+- **📄 PDF-kaart (wortel)** — zet de PDF zelf als kaart op het bord; kaarten van die PDF hangen er automatisch onder, zodat elke PDF een eigen boom wordt. Alleen kaarten zonder ouder worden gekoppeld, dus structuur die je zelf aanbracht blijft staan. Dubbelklik op de PDF-kaart (of kies **Open PDF** in het menu) opent die PDF rechts; bij gewone kaarten uit een highlight springt **Open PDF** naar de juiste pagina
+- **Canvas ↔ Mindmap** — schakelaar linksboven. Beide weergaven lezen dezelfde kaarten en verbindingen; Mindmap toont er een berekende boom van (één boom per PDF, een PDF-kaart is altijd de wortel) zonder je handmatige posities te overschrijven. In Mindmap-weergave is slepen uitgeschakeld omdat de posities berekend zijn; klikken, verbinden en het menu werken wel
+- **Borden combineren** — **⇄** bij een ander bord in de bordenlijst kopieert diens kaarten en verbindingen naar het huidige bord (een kopie, geen levende koppeling). Zo combineer je meerdere PDF's, of PDF-kaarten met losse notities
+- **Contextmenu blijft in beeld** — het radiale menu en het notitie-voorbeeld schalen en schuiven mee zodat ze niet buiten het canvas vallen; "Alles zichtbaar" brengt alle kaarten in beeld
+
+**Onder de motorkap:** een kaart is een gewone notitie met `card_source: {pdf, page, highlightId}` in de frontmatter. `GET /api/cards-for-pdf?pdf=…` levert ze per PDF (en herkent ook oudere promoties aan de regel `*Bron: [[naam]], p.N*`).
+
 ### 📚 Bibliotheek
 
 #### 📄 PDF-bibliotheek (geïntegreerde hub)
@@ -132,6 +147,7 @@ Het startscherm dat elke sessie richting geeft:
 - **Markeren** — drie modi (Markeer / Markeer+notitie / Notitie) als duidelijke segmented control, vijf kleuren met elk hun eigen laag-betekenis (bron/kritisch/eigen)
 - **Betrouwbare meerdere-regels-selectie** — tekst selecteren over meerdere regels breekt niet meer af tijdens het lezen
 - **Nette highlight-markeringen** — doorlopende regel-balken in plaats van gefragmenteerde stukjes
+- **+ kaart** — maak van een highlight bewust een kaart: een literatuurnotitie met een machine-leesbare bronverwijzing (`card_source`: PDF, pagina, highlight) naast de leesbare bronregel. Beschikbaar in de highlight-lijst én in het ANNOTATIES-zijpaneel. Is een highlight al een kaart, dan toont de knop 🗂 kaart en opent die de notitie i.p.v. er een tweede aan te maken. Niet elke highlight hoeft een kaart te worden
 - **Verwante notities tijdens het lezen** — zijpaneel toont relevante notities op basis van je actieve selectie, zonder dat je naar Notebook hoeft te wisselen
 - **Annotatieteller** — gele badge (✦ n) per PDF in de lijstweergave
 - **Gelezen-status** — toggle per PDF, zichtbaar in de lijst
@@ -195,6 +211,7 @@ Het startscherm dat elke sessie richting geeft:
 
 #### 🕸 Graaf
 
+- **🗂 Kaart-knopen** — notities die uit een PDF-highlight zijn gepromoveerd krijgen een 🗂-badge; de bron (bestand + pagina) staat in de hover-tooltip, en rechtsklik → "↗ Open bron-PDF (p.X)" springt terug naar de passage
 - Interactief kennisnetwerk van alle notities en verbindingen
 - Zoom, filter op tag (multi-select) of notitietype
 - **Typed links** — verbindingen met een betekenis (inspireert, weerlegt, bouwt-voort-op, zie-ook, verwijst-naar), zichtbaar als kleur in de graaf
@@ -262,6 +279,7 @@ Het startscherm dat elke sessie richting geeft:
 ⚡ Vandaag
 📝 Schrijven
 🎨 Canvas
+📖 Lezen
 📚 Bibliotheek
   ├── 📄 PDF
   ├── 🖼 Plaatjes
@@ -286,6 +304,7 @@ Het startscherm dat elke sessie richting geeft:
 **Split-scherm** — elk scherm naast een notitie. Rechterbalk (scrollbaar met ‹ ›):
 `Notities · Semantisch · Taken · Annotaties · Query · PDF · Plaatjes · Zoeken · Graaf · Mindmap · Notebook · Canvas`
 Notebook behoudt zijn gesprek ook in de split-rechts-positie, los van de hoofdweergave.
+De tab **📖 Lezen** is een voorinstelling hierop: split-scherm met het Canvas links en de PDF rechts.
 
 ---
 
